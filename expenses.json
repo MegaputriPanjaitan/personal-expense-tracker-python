@@ -1,0 +1,12 @@
+[
+    {
+        "nama": "makan",
+        "nominal": 25000,
+        "kategori": "food"
+    },
+    {
+        "nama": "kopi",
+        "nominal": 90000,
+        "kategori": "food"
+    }
+]

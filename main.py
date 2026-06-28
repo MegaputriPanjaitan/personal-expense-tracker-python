@@ -1,5 +1,28 @@
+import json
+import os
 expenses = []
 
+def save_expenses():
+    # print("save_expenses() dipanggil")
+    # print("cureent dictionary: ", os.getcwd())
+    
+    with open("expenses.json","w") as file:
+        json.dump(expenses,file, indent=4)
+    
+    # print("File berhasil disimpan")
+        
+def load_expenses():
+    global expenses
+    
+    try:
+        with open ("expenses.json", "r") as file:
+            expenses = json.load(file)
+    
+    except FileNotFoundError:
+        expenses = []
+        print("Belum ada data pengeluaran")
+
+        
 def show_menu():
     print("="*35)
     print("     PERSONAL EXPENSE TRACKER")
@@ -23,6 +46,7 @@ def add_expense():
         "kategori": kategori
     }
     expenses.append(expense)
+    save_expenses()
     
     print("Data berhasil dibuat")
     print(expense)
@@ -37,6 +61,8 @@ def view_expense():
             print (f"Nama     :{expense['nama']}")
             print (f"Nominal  :{expense['nominal']}")
             print (f"Kategori :{expense['kategori']}")
+ 
+load_expenses()
             
 while True:
     show_menu()
